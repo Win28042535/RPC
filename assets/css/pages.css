@@ -1386,7 +1386,7 @@ body.rd-plain{ padding-right:0; }
 @media (max-width:374.98px){ .fs-set-item{ flex-wrap:wrap; } .fs-set-item .doc-actions{ margin-left:auto; } }
 /* ตัวอย่าง A: แถบเดียวเต็มความกว้าง (ZIP + SET) · B2: ซ่อนปุ่ม ZIP */
 .fs-band{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:clamp(16px,2.4vw,32px); padding:var(--card-pad); }
-.fs-band-copy h3{ margin:0; font-size:var(--fs-h3); font-weight:var(--fw-bold); line-height:var(--lh-heading); color:var(--ink); }
+.fs-band-copy h2, .fs-band-copy h3{ margin:0; font-size:var(--fs-h3); font-weight:var(--fw-bold); line-height:var(--lh-heading); color:var(--ink); }
 .fs-band-copy .fs-feat-meta{ margin-top:8px; }
 .fs-band-inc{ display:flex; align-items:center; gap:10px; margin:12px 0 0; font-size:var(--fs-sm); color:var(--muted); }
 .fs-band-inc .icon{ color:var(--primary); font-size:var(--fs-h4); }
