@@ -1415,3 +1415,10 @@ body.rd-plain{ padding-right:0; }
 /* ทุกแถวติดต่อสูงเท่ากัน (แถวที่ไม่มีปุ่ม เช่น โทรสาร) → ที่อยู่และเส้นคั่นของการ์ดคู่กันตรงระดับเดียวกัน */
 @media (min-width:576px){ .ct-line{ min-height:calc(44px + 28px); } }
 .ct-grid .ct-card > div:last-child{ display:flex; flex-direction:column; justify-content:flex-end; } /* เนื้อหาชิดล่างเสมอ — ที่อยู่ของการ์ดคู่กันตรงระดับเดียวกัน */
+/* บท SCT: แถบขั้นตอนงาน 3 รูป (สำรวจ → ติดตั้งถัง → ก่อสร้าง) */
+.bz-steps{ list-style:none; margin:clamp(18px,2vw,24px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--bento-gap); counter-reset:none; }
+.bz-steps li{ display:flex; flex-direction:column; gap:8px; margin:0; }
+.bz-steps img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-sm); }
+.bz-steps span{ display:flex; align-items:baseline; gap:8px; font-size:var(--fs-sm); line-height:var(--lh-ui); color:var(--muted-2); }
+.bz-steps b{ font-family:var(--ff-display); font-weight:var(--fw-bold); color:var(--brand); }
+@media (max-width:575.98px){ .bz-steps span{ font-size:var(--fs-xs); flex-direction:column; gap:2px; } }
