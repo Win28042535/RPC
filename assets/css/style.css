@@ -2253,3 +2253,13 @@ body.ck-open .back-top{ opacity:0; visibility:hidden; }
 }
 @media (min-width:992px){ .hero-affils .hero-affil .hero-dock-copy{ position:relative; top:var(--affil-shift,0px); } }
 @media (max-width:991.98px){ .hero-affils .hero-affil{ align-items:flex-start; } .hero-affils .hero-affil .hero-dock-arrow{ align-self:center; } } /* ชื่อบริษัทสองการ์ดตรงแนวกัน */
+.biz-affil + .biz-affil{ margin-top:var(--bento-gap); } /* SCT แล้วตามด้วย SAMCO */
+/* ส่วนธุรกิจ: SCT | SAMCO วางคู่กัน (ปลายทางของปุ่มลัดในแถบ hero) */
+.biz-affils{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--bento-gap); }
+.biz-affils .biz-affil + .biz-affil{ margin-top:0; }
+.biz-affils .biz-affil{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"img copy" "img go"; align-items:start; column-gap:clamp(14px,1.6vw,24px); row-gap:12px; height:100%; scroll-margin-top:120px; }
+.biz-affils .biz-affil-img{ grid-area:img; align-self:stretch; height:auto; min-height:100%; aspect-ratio:auto; width:clamp(96px,10vw,150px); }
+.biz-affils .biz-affil-copy{ grid-area:copy; }
+.biz-affils .biz-affil-go{ grid-area:go; justify-self:end; align-self:end; margin-left:0 !important; }
+@media (max-width:991.98px){ .biz-affils{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:575.98px){ .biz-affils .biz-affil{ grid-template-columns:minmax(0,1fr); grid-template-areas:"img" "copy" "go"; } .biz-affils .biz-affil-img{ width:100%; aspect-ratio:16/9; min-height:0; } .biz-affils .biz-affil-go{ justify-self:start; } }
