@@ -812,3 +812,19 @@ rpcgReady(() => {
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
   vv.addEventListener('resize', queue); vv.addEventListener('scroll', queue); addEventListener('orientationchange', queue); update();
 })();
+
+/* ---------- Hero dock: วางชื่อบริษัท (SCT/SAMCO) ให้ตรงแนวตัวเลข 81.9% / 80 และประเภทธุรกิจตรงแนวคำอธิบายตัวเลข (วัดจริงทุกครั้งที่ขนาดจอเปลี่ยน) ---------- */
+(() => {
+  const dock = document.querySelector('.hero-dock--energy'); if (!dock) return;
+  const num = dock.querySelector('.hero-stats-list b'), wrap = dock.querySelector('.hero-affils');
+  const name = wrap && wrap.querySelector('.hero-affil strong'); if (!num || !name) return;
+  const bottomOf = (el) => { const r = document.createRange(); r.selectNodeContents(el); const rs = [...r.getClientRects()]; return rs.length ? Math.max(...rs.map((x) => x.bottom)) : el.getBoundingClientRect().bottom; };
+  const align = () => {
+    wrap.style.setProperty('--affil-shift', '0px');
+    if (!matchMedia('(min-width:992px)').matches) return;
+    const d = Math.round(bottomOf(num) - bottomOf(name));
+    if (Math.abs(d) < 40) wrap.style.setProperty('--affil-shift', d + 'px');
+  };
+  let t = 0; const queue = () => { clearTimeout(t); t = setTimeout(align, 80); };
+  addEventListener('resize', queue); if (document.fonts && document.fonts.ready) document.fonts.ready.then(align); addEventListener('load', align); align();
+})();

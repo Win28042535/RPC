@@ -1409,3 +1409,9 @@ body.rd-plain{ padding-right:0; }
 .fs-rel-acts .button{ flex:1 1 auto; justify-content:center; }
 @media (max-width:991.98px){ .fs-rel-docs{ grid-template-columns:minmax(0,1fr); } .fs-rel-doc{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; } .fs-rel-acts .button{ flex:none; } }
 @media (max-width:575.98px){ .fs-rel-head{ flex-direction:column; gap:10px; } .fs-rel-doc{ grid-template-columns:auto minmax(0,1fr); } .fs-rel-acts{ grid-column:1 / -1; } .fs-rel-acts .button{ flex:1 1 0; } }
+/* การ์ดรับข้อร้องเรียน: คำอธิบายเป็นบรรทัดรองใต้หัวการ์ด (โครงเท่ากับการ์ดสำนักงานใหญ่ → ที่อยู่และเส้นคั่นตรงกัน) */
+.ct-top.has-sub{ flex-wrap:wrap; row-gap:6px; }
+.ct-top.has-sub .ct-sub{ flex:1 0 100%; order:3; margin:0; padding-left:calc(var(--fs-h3) + 16px); font-size:var(--fs-sm); line-height:var(--lh-p); color:var(--muted-2); }
+/* ทุกแถวติดต่อสูงเท่ากัน (แถวที่ไม่มีปุ่ม เช่น โทรสาร) → ที่อยู่และเส้นคั่นของการ์ดคู่กันตรงระดับเดียวกัน */
+@media (min-width:576px){ .ct-line{ min-height:calc(44px + 28px); } }
+.ct-grid .ct-card > div:last-child{ display:flex; flex-direction:column; justify-content:flex-end; } /* เนื้อหาชิดล่างเสมอ — ที่อยู่ของการ์ดคู่กันตรงระดับเดียวกัน */

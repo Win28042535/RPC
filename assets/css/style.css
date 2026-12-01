@@ -2195,3 +2195,61 @@ body.ck-open .back-top{ opacity:0; visibility:hidden; }
 .section-desc + .button{ margin-top:24px; }
 /* hero statement: คงไว้ 2 บรรทัดเสมอบนจอแคบ (ย่อขนาดตามความกว้างจอแทนการตัดบรรทัดเพิ่ม) */
 @media (max-width:419.98px){ .hero-statement{ white-space:nowrap; font-size:min(var(--fs-h3), 6vw); } }
+/* Hero dock: การ์ดพลังงาน (2 ตัวเลข) + คอลัมน์ธุรกิจในเครือ 2 การ์ดซ้อนกัน (SAMCO / SCT) */
+.hero-dock--energy .hero-stats-list{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.hero-affils{ display:grid; grid-template-rows:1fr 1fr; gap:inherit; min-width:0; }
+.hero-affils .hero-dock-card{ height:auto !important; min-height:0 !important; padding-top:clamp(10px,1.2vw,16px) !important; padding-bottom:clamp(10px,1.2vw,16px) !important; }
+.hero-affils .hero-affil .hero-dock-copy{ gap:4px; }
+@media (max-width:991.98px){ .hero-affils{ grid-template-rows:none; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:374.98px){ .hero-affils .hero-affil .hero-dock-copy strong{ font-size:var(--fs-sm); } }
+/* เกี่ยวกับ RPC: วิสัยทัศน์ (แทนแถวโลโก้บริษัทแกน) */
+.about-vision{ display:grid; gap:6px; margin:20px 0 6px; padding-left:16px; border-left:3px solid var(--brand); }
+.about-vision-label{ font-size:var(--fs-xs); font-weight:var(--fw-semibold); letter-spacing:.12em; color:var(--primary); }
+.about-vision p{ margin:0; font-size:var(--fs-sm); line-height:var(--lh-p); color:var(--muted-2); }
+.hero-affils .hero-dock-arrow{ width:36px; height:36px; flex:none; }
+.hero-affils .hero-dock-arrow .icon{ font-size:18px; }
+.hero-affils .hero-dock-card{ padding-top:10px !important; padding-bottom:10px !important; }
+/* จอกว้าง: คอลัมน์ธุรกิจในเครือสูงเท่าการ์ดพลังงานเสมอ (ไม่ดันความสูงแถบ) */
+@media (min-width:992px){
+  .hero-affils{ contain:size; height:100%; grid-template-rows:repeat(2,minmax(0,1fr)); }
+  .hero-affils .hero-dock-card{ padding-top:8px !important; padding-bottom:8px !important; overflow:hidden; }
+  .hero-affils .hero-dock-arrow{ width:32px; height:32px; }
+}
+@media (min-width:992px) and (max-height:860px){
+  .hero-affils .hero-affil .hero-dock-copy small{ display:none; }
+  .hero-affils .hero-dock-arrow{ width:30px; height:30px; }
+  .hero-affils .hero-dock-card{ padding-top:6px !important; padding-bottom:6px !important; }
+}
+/* Hero dock (รอบ 2): แถวเดียว — การ์ดพลังงาน | SCT | SAMCO · การ์ดในเครือแนวตั้ง ลูกศรมุมขวาล่าง */
+@media (min-width:992px){
+  .hero-dock--energy{ grid-template-columns:minmax(0,1fr) repeat(2,minmax(190px,21%)); }
+  .hero-affils{ display:contents; contain:none; height:auto; }
+  .hero-affils .hero-dock-card.hero-affil{ height:auto !important; min-height:0 !important; padding:clamp(14px,1.4vw,20px) !important; flex-direction:column; align-items:stretch; justify-content:space-between; overflow:visible; }
+  .hero-affils .hero-affil .hero-dock-copy small{ display:block !important; }
+  .hero-affils .hero-affil .hero-dock-arrow{ align-self:flex-end; width:36px; height:36px; }
+  .hero-dock--energy .hero-stats{ align-self:stretch; }
+}
+@media (min-width:992px) and (max-height:860px){
+  .hero-affils .hero-dock-card.hero-affil{ padding:12px 14px !important; }
+  .hero-affils .hero-affil .hero-dock-arrow{ width:30px; height:30px; }
+}
+@media (min-width:992px){ .hero-affils .hero-dock-card.hero-affil{ contain:size; align-self:stretch; } } /* สูงเท่าการ์ดพลังงานเสมอ */
+@media (min-width:992px) and (max-height:860px){
+  .hero-affils .hero-dock-card.hero-affil{ flex-direction:row; align-items:flex-end; }
+  .hero-affils .hero-affil .hero-dock-arrow{ align-self:flex-end; }
+}
+/* Hero dock (รอบ 3): ชื่อบริษัทแนวเดียวกับตัวเลข (81.9% / 80) · ประเภทธุรกิจแนวเดียวกับคำอธิบายตัวเลข · ลูกศรกึ่งกลางแนวตั้ง */
+.hero-affils .hero-affil .hero-dock-copy small{ order:0; font-size:var(--fs-xs); line-height:var(--lh-ui); color:var(--muted-2); }
+.hero-affils .hero-affil .hero-dock-copy{ gap:6px; }
+@media (min-width:992px){
+  .hero-affils .hero-dock-card.hero-affil{ flex-direction:row !important; align-items:center !important; justify-content:space-between; }
+  .hero-affils .hero-affil .hero-dock-arrow{ align-self:center !important; }
+  .hero-affils .hero-affil .hero-dock-copy strong{ display:flex; align-items:flex-end; min-height:calc(var(--fs-h3) * .9); line-height:1.1; }
+}
+@media (min-width:992px){
+  .hero-affils .hero-affil .hero-dock-copy{ min-width:0; }
+  .hero-affils .hero-affil .hero-dock-copy small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  .hero-affils .hero-affil .hero-dock-copy strong{ white-space:nowrap; }
+}
+@media (min-width:992px){ .hero-affils .hero-affil .hero-dock-copy{ position:relative; top:var(--affil-shift,0px); } }
+@media (max-width:991.98px){ .hero-affils .hero-affil{ align-items:flex-start; } .hero-affils .hero-affil .hero-dock-arrow{ align-self:center; } } /* ชื่อบริษัทสองการ์ดตรงแนวกัน */
